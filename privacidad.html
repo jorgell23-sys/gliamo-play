@@ -124,5 +124,19 @@
 <p>If this notice changes, we will publish the new version here with its date.</p>
 </section>
 </main>
+<script>
+  // Lección de Kalimol (30-12-2026): la página se abre en el idioma del juego. Con «?idioma=es» o «?idioma=en» se
+  // muestra solo esa parte; sin eso (dirección pública que ve Google) se muestran las dos.
+  const idioma = new URLSearchParams(location.search).get("idioma");
+  if (idioma === "es" || idioma === "en") {
+    document.documentElement.lang = idioma;
+    for (const s of document.querySelectorAll("section[lang]")) s.hidden = s.lang !== idioma;
+    for (const l of document.querySelectorAll("hr")) l.hidden = true;
+    // Un enlace a la otra página legal conserva el idioma.
+    for (const a of document.querySelectorAll('section a[href$=".html"]')) a.href += "?idioma=" + idioma;
+  }
+  // El enlace de arriba vuelve al juego dentro de la app. En el sitio público no hay juego: vuelve a la portada.
+  document.querySelector(".volver").textContent = idioma === "es" ? "← Volver" : idioma === "en" ? "← Back" : "← Gliamo";
+</script>
 </body>
 </html>

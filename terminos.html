@@ -13,7 +13,6 @@
   p, li { margin: 0 0 8px; }
   ul { padding-left: 22px; margin: 0; }
   .fecha { color: var(--tenue); }
-  .borrador { color: var(--aviso); }
   a { color: var(--enlace); }
   hr { border: 0; border-top: 1px solid #2c2f4a; margin: 40px 0; }
   .volver { display: inline-block; margin-bottom: 16px; padding: 10px 16px; border: 1px solid var(--enlace); border-radius: 8px; text-decoration: none; }
@@ -26,7 +25,6 @@
 <section lang="es">
 <h1>Términos y condiciones</h1>
 <p class="fecha">Gliamo · YoYaYo Tech · versión 1 · 16-12-2026</p>
-<p class="borrador">Borrador: debe revisarlo un abogado antes de publicar el juego.</p>
 
 <h2>1. Quién ofrece el juego</h2>
 <p>Gliamo es ofrecido por Jorge Ellena, persona natural, bajo el nombre YoYaYo Tech (Chile). Contacto: <a href="mailto:contacto@yoyayotech.com">contacto@yoyayotech.com</a></p>
@@ -75,7 +73,7 @@
 <section lang="en">
 <h1>Terms and conditions</h1>
 <p class="fecha">Gliamo · YoYaYo Tech · version 1 · 2026-12-16</p>
-<p class="borrador">Draft: must be reviewed by a lawyer before the game is published. The Spanish version prevails.</p>
+<p class="fecha">The Spanish version prevails.</p>
 
 <h2>1. Who offers the game</h2>
 <p>Gliamo is offered by Jorge Ellena, an individual, as YoYaYo Tech (Chile). Contact: <a href="mailto:contacto@yoyayotech.com">contacto@yoyayotech.com</a></p>
@@ -119,5 +117,19 @@
 <p>These terms are governed by the laws of the Republic of Chile, without prejudice to the rights the law of your country of residence gives you as a consumer.</p>
 </section>
 </main>
+<script>
+  // Lección de Kalimol (30-12-2026): la página se abre en el idioma del juego. Con «?idioma=es» o «?idioma=en» se
+  // muestra solo esa parte; sin eso (dirección pública que ve Google) se muestran las dos.
+  const idioma = new URLSearchParams(location.search).get("idioma");
+  if (idioma === "es" || idioma === "en") {
+    document.documentElement.lang = idioma;
+    for (const s of document.querySelectorAll("section[lang]")) s.hidden = s.lang !== idioma;
+    for (const l of document.querySelectorAll("hr")) l.hidden = true;
+    // Un enlace a la otra página legal conserva el idioma.
+    for (const a of document.querySelectorAll('section a[href$=".html"]')) a.href += "?idioma=" + idioma;
+  }
+  // El enlace de arriba vuelve al juego dentro de la app. En el sitio público no hay juego: vuelve a la portada.
+  document.querySelector(".volver").textContent = idioma === "es" ? "← Volver" : idioma === "en" ? "← Back" : "← Gliamo";
+</script>
 </body>
 </html>
